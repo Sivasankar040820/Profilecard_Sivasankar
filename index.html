@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile_Card</title>
+    <!-- We'll use a Google Font for a clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for social media icons and theme icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="./Assets/03.png">
+
+    <style>
+        /* CSS variables for light theme (default) */
+        :root {
+            --bg-color: #f9f9f9; /* Changed from light blue to a light white */
+            --card-bg-color: #ffffff;
+            --text-color: #333333;
+            --link-color: #666666; 
+            --border-color: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --accent-color: #2196F3;
+        }
+
+        /* Dark mode theme variables */
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg-color: #1e1e1e;
+            --text-color: #e0e0e0;
+            --link-color: #aaaaaa;
+            --border-color: #333333;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --accent-color: #38a1db;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-color);
+            padding: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* Top Navbar Styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 10px; /* Space between buttons */
+        }
+        
+        .nav-button {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--link-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-button:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        /* Profile section styling */
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Aligned to the left */
+            margin-bottom: 30px;
+            text-align: left; /* Aligned text to the left */
+        }
+
+        .profile-picture {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--card-bg-color);
+            box-shadow: 0 4px 10px var(--shadow-color);
+            transition: border 0.3s ease;
+        }
+        
+        /* New rule for profile picture in dark mode */
+        body.dark-mode .profile-picture {
+            border: 2px solid white; /* Changed from 1.5px to 2px */
+        }
+
+        .profile h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 15px 0 5px;
+            text-align: left; /* Ensure the heading is left-aligned */
+        }
+
+        .profile p {
+            font-size: 0.875rem;
+            color: var(--link-color);
+            margin: 0;
+            line-height: 1.5;
+            text-align: left; /* Ensure the paragraph is left-aligned */
+            width: 100%;
+        }
+
+        /* Links section styling */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .links span.link-text {
+    font-size: 0.875rem;
+}
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-bg-color);
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--link-color);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px var(--shadow-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+        }
+        
+        /* Individual button hover colors */
+        .link-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: #fff; /* Text color change on hover */
+        }
+        
+        .link-item.website:hover {
+            background-color: #0D1164;
+        }
+
+        .link-item.resume:hover {
+            background-color: #5bada2;
+        }
+
+        .link-item.github:hover {
+            background-color: #333;
+        }
+
+        .link-item.instagram:hover {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc277a, #9e36b8, #5851db);
+        }
+
+        .link-item.linkedin:hover {
+            background-color: #0e76a8;
+        }
+
+        .link-item.behance:hover {
+            background-color: #053eff;
+        }
+
+        .link-item.dribbble:hover {
+            background-color: #ea4c89;
+        }
+
+        .link-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .link-icon {
+            font-size: 1.5rem;
+            width: 25px;
+            text-align: center;
+            color: var(--link-color);
+            transition: color 0.3s ease;
+        }
+
+        .link-item:hover .link-icon {
+            color: #fff; 
+        }
+
+        .link-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .link-arrow {
+            color: #ccc;
+        }
+
+        /* Contact Section Styling */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px; /* Spacing changed from 15px to 5px */
+            align-items: flex-start; /* Aligned to the left to match the profile section */
+            text-align: left; /* Aligned text to the left */
+            margin-top: 20px;
+        }
+        
+        .contact-info h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .contact-info p, .contact-info a {
+            font-size: 0.875rem !important;
+            color: var(--link-color);
+            text-decoration: none;
+            line-height: 1.6;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Message box to show copy confirmation */
+        .message-box {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            z-index: 1000;
+        }
+
+        .message-box.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Top Navbar -->
+        <div class="navbar">
+            <div class="nav-left">
+                <!-- Share button removed -->
+            </div>
+            <div class="nav-right">
+                <!-- Theme toggle button with only icon -->
+                <button class="nav-button" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile">
+            <img src="./Assets/03.png" alt="Your Profile" class="profile-picture"><br>
+            <h1>Hey, I'm Sivasankar.<br>
+                Website & UI Designer 👋
+            </h1><br>
+            <p>A passionate artist, professional UI designer,Website designer and part-time content creator on Instagram. Check out and follow my pages for creative content and design inspiration!</p>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links">
+            <a href="https://sivasankar040820.github.io/AboutMe_Portfolio/" class="link-item website">
+                <div class="link-content">
+                    <span class="link-icon"><i class="fas fa-link"></i></span>
+                    <span class="link-text">Portfolio</span>
+                </div>
+                <span class="link-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            
+           <a href="https://www.linkedin.com/in/siva-sankar-singh-bondili-59b318239/" class="link-item linkedin">
+                <div class="link-content">
+                    <span class="link-icon"><i class="fab fa-linkedin"></i></span>
+                    <span class="link-text">LinkedIn</span>
+                </div>
+                <span class="link-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            
+            <!-- New Instagram block with profile name -->
+            <a href="https://www.instagram.com/figma_uiuxdesign/" class="link-item instagram">
+                <div class="link-content">
+                    <span class="link-icon"><i class="fab fa-instagram"></i></span>
+                    <span class="link-text">
+                        Instagram
+                        &nbsp; &nbsp;<span style="font-size:0.9em; font-weight:400;">@figma_uiuxdesign</span>
+                    </span>
+                </div>
+                <span class="link-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+            <!-- New Instagram block with profile name -->
+            <a href="https://www.instagram.com/sivasankarsingh_bondili/" class="link-item instagram">
+                <div class="link-content">
+                    <span class="link-icon"><i class="fab fa-instagram"></i></span>
+                    <span class="link-text">
+                        Instagram
+                        &nbsp; &nbsp;<span style="font-size:0.9em; font-weight:400;">@Sivasankar</span>
+                    </span>
+                </div>
+                <span class="link-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+            <a href="https://www.behance.net/sivasamight" class="link-item behance">
+                <div class="link-content">
+                    <span class="link-icon"><i class="fab fa-behance"></i></span>
+                    <span class="link-text">Behance</span>
+                </div>
+                <span class="link-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+            <a href="https://dribbble.com/Sivasankar333" class="link-item dribbble">
+                <div class="link-content">
+                    <span class="link-icon"><i class="fab fa-dribbble"></i></span>
+                    <span class="link-text">Dribbble</span>
+                </div>
+                <span class="link-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+            <a href="https://github.com/Sivasankar040820" class="link-item github">
+                <div class="link-content">
+                    <span class="link-icon"><i class="fab fa-github"></i></span>
+                    <span class="link-text">GitHub</span>
+                </div>
+                <span class="link-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+             <a href="https://drive.google.com/file/d/1Y2Z65tf8t2he3tzHEXAW-xTXM5EM2il7/view?usp=sharing" class="link-item resume">
+                <div class="link-content">
+                    <span class="link-icon"><i class="fas fa-file-alt"></i></span>
+                    <span class="link-text">Resume</span>
+                </div>
+                <span class="link-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-info">
+            <h2>Contact Me</h2>
+            <a href="mailto:bondilisivasankar111@gmail.com">bondilisivasankar111@gmail.com</a>
+            <a href="tel:+1234567890">+91 7799441330</a>
+            <p>KPHB colony JNTU clg Hyderabad,Telangana.</p>
+        </div>
+
+    </div>
+
+    <!-- Message box to show copy confirmation -->
+    <div id="message-box" class="message-box">
+        URL copied to clipboard!
+    </div>
+
+    <script>
+        /**
+         * Function to copy the current page URL to the clipboard.
+         * It uses a fallback method for better compatibility.
+         */
+        function copyToClipboard() {
+            try {
+                const dummy = document.createElement('input');
+                document.body.appendChild(dummy);
+                dummy.value = window.location.href;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                showMessage('URL copied to clipboard!');
+            } catch (err) {
+                console.error('Failed to copy to clipboard:', err);
+                showMessage('Failed to copy URL. Please copy manually.');
+            }
+        }
+
+        /**
+         * Displays a temporary message box at the bottom of the screen.
+         * @param {string} message The text to display in the message box.
+         */
+        function showMessage(message) {
+            const msgBox = document.getElementById('message-box');
+            msgBox.textContent = message;
+            msgBox.classList.add('show');
+            setTimeout(() => {
+                msgBox.classList.remove('show');
+            }, 3000);
+        }
+
+        /**
+         * Toggles between light and dark themes.
+         * It adds or removes a 'dark-mode' class on the body and updates the icon.
+         */
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            // Toggle the dark-mode class
+            body.classList.toggle('dark-mode');
+            
+            // Update the icon based on the current theme
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+    </script>
+</body>
+</html>
